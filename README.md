@@ -76,4 +76,4 @@ PEN! PEN! FRUIT! FRUIT! HIT IT!
 
 ⸻
 
-Made for fun. Powered by pens and pineapples. 🍍✒️
+Made for fun. Powered by pens, apples and pineapples 🍍✒️

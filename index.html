@@ -43,23 +43,23 @@
   </div>
 </div>
 <div class="toast" id="toast">PEN! PEN!</div>
-<noscript><div style="position:fixed;z-index:99;inset:0;background:#10102a;color:white;padding:30px;font:18px system-ui">Pen Attack behöver JavaScript. Öppna filen i en modern webbläsare och tillåt JavaScript.</div></noscript>
+<noscript><div style="position:fixed;z-index:99;inset:0;background:#10102a;color:white;padding:30px;font:18px system-ui">Pen Attack requires JavaScript. Please open this game in a modern browser with JavaScript enabled.</div></noscript>
 <div class="overlay" id="menu">
   <div class="panel">
     <div class="eyebrow">A tiny fruit-dodging nightmare</div>
     <h1>PEN<br><span>ATTACK!</span></h1>
-    <p class="subtitle">Frukten blir snabbare. Pennan går sönder när du missar. Tre missar och allt exploderar!</p>
-    <button class="bigbtn" id="startBtn">Spela!</button>
-    <div class="hint">Dra från pennan mot frukten och släpp. Träffar ger poäng – men missar lämnar sprickor.<br>Musiken startar när du trycker på Spela.</div>
+    <p class="subtitle">The fruit gets faster. Your pen takes damage when you miss. Three misses and everything explodes!</p>
+    <button class="bigbtn" id="startBtn">Play!</button>
+    <div class="hint">Drag from the pen towards the fruit, then release. Hits earn points — but every miss cracks your pen.<br>Music starts when you press Play.</div>
   </div>
 </div>
 <div class="overlay hide" id="gameover">
   <div class="panel">
     <div class="eyebrow">Ink apocalypse</div>
     <h1 style="font-size:48px">GAME<br><span>OVER!</span></h1>
-    <p class="subtitle" id="finalScore">Poäng: 0</p><p class="hint" style="font-weight:1000;letter-spacing:.08em;color:#ff91bd">YOUR PEN HAS LEFT THE CHAT.</p>
-    <button class="bigbtn" id="againBtn">En gång till!</button>
-    <div class="hint">Tre missar. En penna. Noll överlevare.</div>
+    <p class="subtitle" id="finalScore">Score: 0</p><p class="hint" style="font-weight:1000;letter-spacing:.08em;color:#ff91bd">YOUR PEN HAS LEFT THE CHAT.</p>
+    <button class="bigbtn" id="againBtn">Play Again!</button>
+    <div class="hint">Three misses. One pen. No survivors.</div>
   </div>
 </div>
 <script>
@@ -304,7 +304,7 @@
   }
   function endGame(){
     state='over';stopMusic();
-    document.getElementById('finalScore').textContent=`Poäng: ${score.toLocaleString('sv-SE')}  ·  Bästa combo: ${bestCombo}  ·  Nivå: ${level}`;
+    document.getElementById('finalScore').textContent=`Score: ${score.toLocaleString('en-US')}  ·  Best combo: ${bestCombo}  ·  Level: ${level}`;
     if(score>best){best=score;writeBest(best);}
     gameover.classList.remove('hide');
   }
@@ -424,7 +424,7 @@
     texts.forEach(o=>{ctx.globalAlpha=clamp(o.life/.25,0,1);ctx.fillStyle=o.color;ctx.textAlign='center';ctx.font='1000 22px system-ui';ctx.shadowColor=o.color;ctx.shadowBlur=12;ctx.fillText(o.text,o.x,o.y);ctx.shadowBlur=0;});ctx.globalAlpha=1;ctx.textAlign='left';
     if(projectile)drawPen(projectile.x,projectile.y,projectile.angle,1.0,misses);else drawAim();
     drawHud();
-    if(state==='playing'&&!dragging&&!projectile){ctx.textAlign='center';ctx.fillStyle='#d9d5f4';ctx.globalAlpha=.78;ctx.font='800 12px system-ui';ctx.fillText('DRA MOT FRUKTEN OCH SLÄPP',W*.5,H*.91);ctx.globalAlpha=1;ctx.textAlign='left';}
+    if(state==='playing'&&!dragging&&!projectile){ctx.textAlign='center';ctx.fillStyle='#d9d5f4';ctx.globalAlpha=.78;ctx.font='800 12px system-ui';ctx.fillText('AIM AT THE FRUIT AND RELEASE',W*.5,H*.91);ctx.globalAlpha=1;ctx.textAlign='left';}
     if(state==='exploding')drawInkExplosion();
   }
   function frame(now){const dt=Math.min(.034,(now-lastTime)/1000||.016);lastTime=now;if(state==='playing'||state==='exploding')update(dt);render(now);requestAnimationFrame(frame);}
